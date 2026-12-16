@@ -203,3 +203,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .mgrid.one .mcard{grid-template-columns:96px 1fr}
 .mgrid.one .mcard b{font-size:26px}
 .mgrid.one .mcard small{white-space:normal;font-size:13px}
+
+/* illustrated background (fixed layer, so it also stays put on phones) */
+body{background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("bg.jpg") center/cover no-repeat}
+body[data-view=game]::before{filter:brightness(.6)}

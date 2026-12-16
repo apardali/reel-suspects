@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Suspects</title>
+<meta name="description" content="Movie and TV whodunit for your TV. Ask yes/no questions, clear the lineup, name the suspect. Phones are the controllers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="setup">
+<div class="wrap">
+<header>
+  <h1 class="logo"><span class="l1">Reel</span><span class="l2">Suspects</span></h1>
+  <div class="topbtns tvonly"><button class="red" id="joinTop">Join on this phone</button><button class="alt" id="photosTop">Photos</button><button class="alt" id="musicBtn" aria-pressed="true">♪ Music on</button><button class="alt" id="fsBtn">Full screen</button></div>
+</header>
+
+<!-- Home / setup (TV) -->
+<section id="setup">
+  <div class="hero">
+    <div class="casefile">
+      <p class="stamp-sm">Case file</p>
+      <h2>One of these characters did it.</h2>
+      <p>The TV shows a lineup of movie and TV characters. Teams take turns asking yes/no questions on their phones, like “Is the character a villain?” or “Has the actor won an Oscar?” The game answers, and every suspect who doesn't fit is cleared from the lineup.</p>
+      <p>Think you know who it is? Make an accusation. The earlier you solve the case, the more points you get, but a wrong guess costs your team.</p>
+    </div>
+    <button class="go" id="toJoin">Join a game on this phone</button>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <div class="grow"><label for="tA">Team 1</label><input id="tA" value="The Usual Suspects" maxlength="20"></div>
+      <div class="grow"><label for="tB">Team 2</label><input id="tB" value="Red Herrings" maxlength="20"></div>
+    </div>
+    <div><label>Difficulty</label><div class="chips" id="diffs"></div><p class="note" id="diffNote"></p></div>
+    <div><label>Cases</label><div class="chips" id="rcount"></div></div>
+    <button class="go" id="startPhones">TV + phones: show the room code &amp; QR</button>
+    <button class="alt wide" id="startSolo">One screen (tap questions on the TV)</button>
+    <p class="warn hide" id="setupWarn"></p>
+  </div>
+</section>
+
+<!-- Lobby (TV) -->
+<section id="lobby" class="hide">
+  <div class="lobbyL board-frame">
+    <p class="lead">Join on your phone</p>
+    <p class="site" id="siteUrl"></p>
+    <div class="code" id="roomCode">----</div>
+    <div class="qrwrap"><div class="qr" id="joinQR" aria-label="QR code to join"></div><div class="qrcap">Scan to join</div></div>
+  </div>
+  <div class="lobbyR">
+    <div class="rosters">
+      <div class="roster"><h3 id="rnA"></h3><div id="rlA" class="plist"></div></div>
+      <div class="roster"><h3 id="rnB"></h3><div id="rlB" class="plist"></div></div>
+    </div>
+    <p class="msg" id="lobbyNote">Waiting for players…</p>
+    <div class="ctrls">
+      <button class="red big2" id="hostGo" disabled>Open the case</button>
+      <button class="alt" id="shuffleBtn">Shuffle teams</button>
+      <button class="alt" id="lobbyExit">Exit</button>
+    </div>
+  </div>
+</section>
+
+<!-- Main game (TV) -->
+<section id="game" class="hide">
+  <div class="score">
+    <div class="team" id="teamA"><div class="n" id="nA"></div><div class="big" id="sA">0</div></div>
+    <div class="caseinfo"><div id="caseNo"></div><div class="left"><b id="leftN">0</b> suspects left</div></div>
+    <div class="team" id="teamB"><div class="n" id="nB"></div><div class="big" id="sB">0</div></div>
+  </div>
+  <div class="gamegrid">
+    <div class="lineup" id="board"></div>
+    <aside class="side">
+      <div class="turn" id="turn"></div>
+      <div class="lastq hide" id="lastq"><div class="q" id="lastQText"></div><div class="ans" id="lastAns"></div><div class="note" id="lastCut"></div></div>
+      <div class="clock hide" id="clock"></div>
+      <div class="ctrls" id="ctrls"></div>
+      <div class="qlist" id="qlist"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Case solved overlay (TV) -->
+<div class="reveal hide" id="reveal" role="dialog" aria-modal="true" aria-labelledby="revT">
+  <div class="revbox">
+    <p class="stamp-sm" id="revKicker">Case closed</p>
+    <div class="revcard" id="revCard"></div>
+    <h2 id="revT"></h2>
+    <p id="revP"></p>
+    <div class="ctrls" id="revCtrls"></div>
+  </div>
+</div>
+
+<!-- End (TV) -->
+<section id="end" class="hide">
+  <h2 id="endT"></h2>
+  <p id="endP"></p>
+  <div class="ctrls" id="endCtrls"></div>
+</section>
+
+<!-- Photos (TV) -->
+<section id="photos" class="hide">
+  <div class="phohead">
+    <h2>Suspect photos</h2>
+    <p class="note">Add a photo to any character and it replaces the cartoon face on this TV. Upload a picture from this device, or paste a link to an image. Photos are saved in this browser only. To show them on every device, put them in the <code>img/suspects</code> folder on GitHub (see the README).</p>
+    <div class="row"><input id="phoFind" placeholder="Search characters, actors or titles…" aria-label="Search"><button class="alt" id="phoBack">Back</button></div>
+    <p class="warn hide" id="phoWarn"></p>
+  </div>
+  <div class="phogrid" id="phoGrid"></div>
+  <input type="file" id="phoFile" accept="image/*" class="hide">
+</section>
+
+<!-- Phone: join -->
+<section id="join" class="hide">
+  <form class="joinbox" id="joinForm">
+    <h2>Join a game</h2>
+    <label for="jname">Your name</label><input id="jname" maxlength="18" autocomplete="nickname">
+    <label for="jcode">Room code on the TV</label><input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" class="codein">
+    <p class="warn hide" id="joinWarn"></p>
+    <button class="go" id="joinBtn">Join</button>
+    <button type="button" class="alt wide" id="joinBack">Back</button>
+  </form>
+</section>
+
+<!-- Phone: controller -->
+<section id="phone" class="hide">
+  <div class="phtop"><span id="phCode"></span><span id="phName"></span><span id="phScore"></span></div>
+  <div id="phBody"></div>
+  <button class="alt wide" id="phLeave">Leave</button>
+</section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/suspects.js"></script>
+<script src="js/faces.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

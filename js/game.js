@@ -160,7 +160,7 @@ document.addEventListener("keydown", () => Music.sync());
 const PKEY = "reelsuspects-photos";
 let PHOTOS = {}; try { PHOTOS = JSON.parse(localStorage.getItem(PKEY) || "{}") || {} } catch (e) { PHOTOS = {} }
 function savePhotos() { try { localStorage.setItem(PKEY, JSON.stringify(PHOTOS)); return true } catch (e) { return false } }
-const photoSrc = (id, local = true) => (local && PHOTOS[id]) || `img/suspects/${id}.jpg`;
+const photoSrc = (id, local = true) => (local && PHOTOS[id]) || `suspects/${id}.jpg`;
 // Cartoon face with the photo layered on top; if the photo can't load it's removed and the cartoon shows.
 const mug = (id, num, local = true) => `<div class="mug">${Faces.svg(id)}<img class="photo" alt="" loading="lazy" src="${esc(photoSrc(id, local))}">${num ? `<span class="no">No. ${String(num).padStart(2, "0")}</span>` : ""}</div>`;
 const wirePhotos = el => el.querySelectorAll("img.photo").forEach(img => { if (img.complete && !img.naturalWidth) img.remove(); else img.addEventListener("error", () => img.remove(), { once: true }) });
